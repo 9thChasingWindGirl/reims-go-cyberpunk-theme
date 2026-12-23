@@ -1,0 +1,343 @@
+/* CyberPunk Theme for Reims-Go — UI Contract v2.2.0
+   Night City / CyberPunk 2077 visual language: angular clip-path cuts,
+   hazard hatching, CRT scanlines, HUD corner brackets, bracketed mono tags,
+   dual yellow+cyan neon glow. Static only: no animation, no blur, no external URLs.
+   All selectors use stable rg-p-* parts; all variables are contract tokens or --theme-*. */
+
+:root {
+  --theme-grid-line: rgba(20, 19, 17, 0.045);
+  --theme-scanline: rgba(20, 19, 17, 0.022);
+  --theme-hatch: rgba(20, 19, 17, 0.11);
+  --theme-hatch-strong: rgba(138, 109, 0, 0.28);
+  --theme-hud: rgba(20, 19, 17, 0.38);
+  --theme-hud-alt: rgba(0, 168, 184, 0.45);
+  --theme-accent-ink: #8A6D00;
+  --theme-scrim-1: rgba(250, 249, 246, 0.90);
+  --theme-scrim-2: rgba(250, 249, 246, 0.82);
+  --theme-scrim-side: rgba(250, 249, 246, 0.88);
+  --theme-veil: rgba(250, 249, 246, 0.86);
+  --theme-rail: 2px;
+  --theme-glow: none;
+  --theme-glow-a: rgba(200, 170, 0, 0.22);
+  --theme-glow-b: rgba(0, 168, 184, 0.16);
+  --theme-divider: rgba(20, 19, 17, 0.16);
+  --theme-cut: 8px;
+}
+
+:root[data-theme="dark"] {
+  --theme-grid-line: rgba(252, 238, 10, 0.040);
+  --theme-scanline: rgba(252, 238, 10, 0.026);
+  --theme-hatch: rgba(252, 238, 10, 0.14);
+  --theme-hatch-strong: rgba(252, 238, 10, 0.55);
+  --theme-hud: rgba(252, 238, 10, 0.72);
+  --theme-hud-alt: rgba(0, 240, 255, 0.62);
+  --theme-accent-ink: var(--accent);
+  --theme-scrim-1: rgba(10, 10, 10, 0.78);
+  --theme-scrim-2: rgba(10, 10, 10, 0.62);
+  --theme-scrim-side: rgba(10, 10, 10, 0.80);
+  --theme-veil: rgba(20, 19, 17, 0.76);
+  --theme-glow: 0 0 6px rgba(252, 238, 10, 0.36), 0 0 2px rgba(0, 240, 255, 0.28);
+  --theme-glow-a: rgba(252, 238, 10, 0.42);
+  --theme-glow-b: rgba(0, 240, 255, 0.32);
+  --theme-divider: rgba(245, 244, 240, 0.14);
+}
+
+/* Companion wallpaper is loaded via manifest `background` so the host injects
+   an absolute /plugin-assets/... URL (inline <style> cannot resolve relative URLs).
+   The scrim/shadow and grid layers sit on .rg-p-workspace so they never override
+   the host's .rg-p-shell background-image. */
+.rg-p-shell {
+  color: var(--text);
+}
+
+.rg-p-workspace {
+  background-color: transparent;
+  background-image:
+    linear-gradient(180deg, var(--theme-scrim-1) 0%, var(--theme-scrim-2) 48%, var(--theme-scrim-1) 100%),
+    repeating-linear-gradient(to bottom, transparent 0 3px, var(--theme-scanline) 3px 4px),
+    linear-gradient(to right, var(--theme-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--theme-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 4px, 32px 32px, 32px 32px;
+  background-position: center, center, center, center;
+  background-repeat: no-repeat, repeat, repeat, repeat;
+}
+
+/* Hazard-striped chrome edge — signature Arasaka / Night City industrial tape. */
+/* Titlebar: top ruler ticks, bottom hazard tape, left system rail. */
+.rg-p-titlebar {
+  position: relative;
+  background-color: var(--theme-veil);
+  border-bottom: 1px solid var(--border-strong);
+  background-image:
+    repeating-linear-gradient(135deg, var(--theme-hatch) 0 5px, transparent 5px 10px),
+    repeating-linear-gradient(90deg, var(--theme-hatch) 0 1px, transparent 1px 14px),
+    linear-gradient(90deg, var(--theme-accent-ink) 0 3px, transparent 3px);
+  background-size: 100% 3px, 100% 3px, 3px 100%;
+  background-position: left bottom, left top, left top;
+  background-repeat: no-repeat;
+}
+
+.rg-p-brand {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-strong);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rg-p-sidebar {
+  background-color: var(--theme-veil);
+  border-right: 1px solid var(--border-strong);
+}
+
+.rg-p-nav-group {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.rg-p-nav-group::before {
+  content: "// ";
+  opacity: 0.65;
+}
+
+.rg-p-nav-item {
+  position: relative;
+  border-left: var(--theme-rail) solid transparent;
+  border-radius: var(--r-sm);
+}
+
+.rg-p-nav-item[data-selected="true"] {
+  border-left-color: var(--theme-accent-ink);
+  background-image: linear-gradient(90deg, var(--accent-soft) 0, transparent 100%),
+    repeating-linear-gradient(135deg, var(--theme-hatch) 0 4px, transparent 4px 10px);
+  background-size: 100% 100%, 56px 100%;
+  background-repeat: no-repeat;
+  color: var(--accent-soft-text);
+  font-weight: var(--fw-medium);
+}
+
+.rg-p-nav-item[data-selected="true"]::after {
+  content: "▸";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--theme-accent-ink);
+  font-family: var(--font-mono);
+  pointer-events: none;
+}
+
+/* Angular clip-path corners — the core CyberPunk 2077 geometry. */
+.rg-p-button {
+  border-radius: 0;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-btn);
+  clip-path: polygon(0 0, calc(100% - var(--theme-cut)) 0, 100% var(--theme-cut),
+    100% 100%, var(--theme-cut) 100%, 0 calc(100% - var(--theme-cut)));
+}
+
+.rg-p-button[data-variant="primary"] {
+  border-color: var(--theme-accent-ink);
+  box-shadow: var(--theme-glow);
+  font-weight: var(--fw-strong);
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+.rg-p-icon-button {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+}
+
+/* HUD corner brackets + angular top rail on cards (no clip-path so nested
+   popovers/menus are never clipped). */
+.rg-p-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--border-strong);
+  border-radius: 0;
+  box-shadow: var(--shadow-card);
+}
+
+.rg-p-card::before,
+.rg-p-vm-preview::before,
+.rg-p-dialog::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--theme-hud);
+  border-left: 2px solid var(--theme-hud);
+  pointer-events: none;
+}
+
+.rg-p-card::after,
+.rg-p-vm-preview::after,
+.rg-p-dialog::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid var(--theme-hud-alt);
+  border-left: 2px solid var(--theme-hud-alt);
+  pointer-events: none;
+}
+
+/* Bracketed mono tags — [NEWS_] style from the CyberPunk design system. */
+.rg-p-badge {
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+}
+
+.rg-p-badge::before { content: "["; opacity: 0.6; margin-right: 2px; }
+.rg-p-badge::after  { content: "]"; opacity: 0.6; margin-left: 2px; }
+
+.rg-p-tabs {
+  border-bottom: 1px solid var(--border);
+}
+
+.rg-p-tab {
+  border-radius: 0;
+  font-weight: var(--fw-medium);
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+.rg-p-tab[aria-selected="true"] {
+  box-shadow: inset 0 -2px 0 var(--theme-accent-ink);
+  color: var(--accent-soft-text);
+}
+
+.rg-p-input {
+  border-radius: 0;
+  border: 1px solid var(--border-strong);
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
+}
+
+.rg-p-menu,
+.rg-p-menu-item {
+  border-radius: 0;
+}
+
+.rg-p-dialog {
+  /* Never set position or clip-path here: host .dialog and popovers are
+     position:fixed, and clipping would hide nested controls/tooltips. */
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  box-shadow: var(--shadow-overlay), var(--theme-glow);
+  background-image: repeating-linear-gradient(135deg, var(--theme-hatch) 0 6px, transparent 6px 12px);
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+  background-position: left top;
+}
+
+.rg-p-toast,
+.rg-p-tooltip {
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--theme-accent-ink);
+  border-radius: 0;
+  box-shadow: var(--theme-glow);
+}
+
+/* Industrial hazard gauge. */
+.rg-p-progress {
+  background-color: var(--border);
+  background-image: repeating-linear-gradient(135deg, var(--theme-hatch-strong) 0 6px, transparent 6px 12px);
+  border-radius: 0;
+}
+
+/* Statusbar: hazard tape, telemetry ruler ticks, running-LED trace and
+   industrial load-bar hatch beneath the memory / VM indicators. */
+.rg-p-statusbar {
+  position: relative;
+  border-top: 1px solid var(--theme-divider);
+  background-image:
+    repeating-linear-gradient(135deg, var(--theme-hatch) 0 4px, transparent 4px 10px),
+    repeating-linear-gradient(90deg, var(--theme-divider) 0 1px, transparent 1px 12px),
+    linear-gradient(90deg, var(--status-running) 0 34px, transparent 34px);
+  background-size: 100% 2px, 100% 4px, 34px 2px;
+  background-position: left top, left bottom, left bottom;
+  background-repeat: no-repeat;
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: 0.04em;
+}
+
+.rg-p-statusbar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 118px;
+  height: 2px;
+  background-image: repeating-linear-gradient(135deg, var(--theme-hatch-strong) 0 4px, transparent 4px 8px);
+  pointer-events: none;
+}
+
+.rg-p-statusbar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 64px;
+  height: 100%;
+  border-right: 3px solid var(--theme-accent-ink);
+  background-image: linear-gradient(270deg, var(--theme-hatch), transparent);
+  pointer-events: none;
+}
+
+.rg-p-vm-preview,
+.rg-p-vm-summary {
+  position: relative;
+  border-radius: 0;
+}
+
+.rg-p-vm-preview {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 3px, var(--theme-scanline) 3px 4px);
+  background-size: 100% 4px;
+}
+
+.rg-p-logpanel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  border-top: 1px solid var(--theme-divider);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 3px, var(--theme-scanline) 3px 4px);
+  background-size: 100% 4px;
+}
+
+.rg-p-settings,
+.rg-p-empty,
+.rg-p-plugin-view {
+  border-radius: var(--r-lg);
+}
+
+/* Explicit contract coverage for containers/controls; color-only so geometry
+   and hit areas stay identical to host defaults. */
+.rg-p-main,
+.rg-p-vm-page {
+  background-color: transparent;
+  color: var(--text);
+}
+
+.rg-p-nav { color: var(--text-2); }
+.rg-p-sidebar-head { color: var(--text-2); font-weight: var(--fw-strong); letter-spacing: 0.04em; }
+.rg-p-vm-header { color: var(--text); }
+.rg-p-vm-actions { color: var(--text-2); }
+.rg-p-switch { color: var(--accent-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-p-button,
+  .rg-p-nav-item,
+  .rg-p-tab,
+  .rg-p-card { transition: none; }
+}
