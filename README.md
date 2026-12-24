@@ -13,12 +13,12 @@
 
 ## 自定义背景壁纸
 
-主题**不内置任何壁纸图片**，仅保留一个 1×1 纯色占位文件用于通过宿主资源校验。把你自己喜欢的图片（游戏/剧集截图、原创图等）覆盖到下面路径并**重启 Reims-Go** 即可生效：
+主题**不内置任何壁纸图片**，只附带一张文字占位图 `assets/wallpaper.jpg`（由清单 `background` 注入，明暗通用，仅用于提醒替换路径）。把你自己喜欢的图片（游戏/剧集截图、原创图等）覆盖到下面路径并**重启 Reims-Go** 即可生效：
 
 | 安装方式 | 壁纸替换路径 |
 |---|---|
-| 常规安装（Windows） | `%APPDATA%\reims-go\location.json` 中 `data_root` 指向的目录 → `plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.7\assets\wallpaper.jpg`（若未设置 `location.json`，默认 `D:\Data\reims-go\plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.7\assets\wallpaper.jpg`） |
-| 常规安装（macOS / Linux） | `~/reims-go-data/plugins/pkgs/instantr1chard.theme.cyberpunk/0.0.7/assets/wallpaper.jpg` |
+| 常规安装（Windows） | `%APPDATA%\reims-go\location.json` 中 `data_root` 指向的目录 → `plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.8\assets\wallpaper.jpg`（若未设置 `location.json`，默认 `D:\Data\reims-go\plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.8\assets\wallpaper.jpg`） |
+| 常规安装（macOS / Linux） | `~/reims-go-data/plugins/pkgs/instantr1chard.theme.cyberpunk/0.0.8/assets/wallpaper.jpg` |
 | 开发链接（`reims-go plugin link <主题目录>`） | `<主题目录>/assets/wallpaper.jpg` |
 
 - 文件名保持 `wallpaper.jpg`；支持 JPG / PNG / WebP 内容，建议 16:9 或 21:9、≤ 16MB。
@@ -51,7 +51,7 @@
 | **黄 + 青双色霓虹微光** | 主按钮、对话框、提示条（暗色 6px 内小范围静态光晕） | 霓虹灯光层叠 |
 | **蓝图细网格 + 2px 强调轨** | 整机壳层与选中导航项左侧 | 网格化城市map / 轨道标线 |
 
-| **自定义壁纸与渐变蒙版** | 支持用户自行放置 `assets/wallpaper.jpg`（`background-size: cover`），内置多层明暗渐变蒙版、侧栏遮罩与半透明表面，保证正文与控件可读 | 用户自选主视觉 |
+| **自定义壁纸与渐变蒙版** | 包内仅附带一张**文字占位图**（提示替换路径），不含任何真实壁纸；支持用户自行放置 `assets/wallpaper.jpg`（`background-size: cover`），内置多层明暗渐变蒙版、侧栏遮罩与半透明表面，保证正文与控件可读 | 用户自选主视觉 |
 
 - 圆角统一收窄为 `0–2px`，徽章/分组/品牌字使用等宽大写与加宽字距；中文正文沿用宿主系统字体栈，不引入外部 WebFont。
 - 明暗 token 分别置于 `tokens`（亮色「工业蓝图」）与 `darkTokens`（暗色「夜之城」）；亮色通过 `deriveRules` 将强调色压暗 26%（警戒黄由 `#FCEE0A` 降为 `hsl(57 98% 25%)` 军规橄榄金，配白字 8.1:1；软底为低饱和浅橄榄配深字），开关、选中导航、更新胶囊、徽章与提示点均不再刺眼，暗色保持霓虹原色。强调色由宿主的 `deriveTokensFromSeeds` 动态派生，明暗下均自动保持对比度。
@@ -82,7 +82,7 @@ WCAG 对比度（明暗 × 3 套强调色）：正文/画布 亮 17.6:1、暗 18
 | `plugin.json` | L1 主题插件清单：明暗 token、3 套强调色 scheme、样式表入口 |
 | `theme.css` | UI 契约合规样式（`@layer theme` 内注入） |
 | `icon.svg` | 单色几何 HUD 图标 |
-| `assets/wallpaper.jpg` | 1×1 纯色占位文件，见下方「自定义背景壁纸」替换路径 |
+| `assets/wallpaper.jpg` | 明暗通用文字占位图（提示替换路径），见下方「自定义背景壁纸」 |
 | `SHA256SUMS` | 分发包校验和 |
 
 ## 许可

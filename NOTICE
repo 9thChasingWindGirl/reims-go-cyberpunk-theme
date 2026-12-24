@@ -1,8 +1,8 @@
 CyberPunk Theme for Reims-Go — Third-Party Notices
 
 This theme bundles no third-party artwork, wallpaper, fonts, or icons.
-`assets/wallpaper.jpg` is a 1x1 neutral placeholder for user-supplied custom
-wallpapers; replace it with any image you like (see README).
+`assets/wallpaper.jpg` is a text placeholder image generated for this theme, instructing users where to place their own
+custom wallpaper. Replace it with any image you like (see README).
 
 Visual language reference:
 designSystem/CyberPunk (instant-R1chard/designSystem) — neon-noir palette,

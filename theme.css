@@ -12,8 +12,8 @@
   --theme-hud: rgba(20, 19, 17, 0.38);
   --theme-hud-alt: rgba(0, 168, 184, 0.45);
   --theme-accent-ink: #8A6D00;
-  --theme-scrim-1: rgba(250, 249, 246, 0.90);
-  --theme-scrim-2: rgba(250, 249, 246, 0.82);
+  --theme-scrim-1: rgba(250, 249, 246, 0.55);
+  --theme-scrim-2: rgba(250, 249, 246, 0.42);
   --theme-scrim-side: rgba(250, 249, 246, 0.88);
   --theme-veil: rgba(250, 249, 246, 0.86);
   --theme-rail: 2px;
@@ -32,8 +32,8 @@
   --theme-hud: rgba(252, 238, 10, 0.72);
   --theme-hud-alt: rgba(0, 240, 255, 0.62);
   --theme-accent-ink: var(--accent);
-  --theme-scrim-1: rgba(10, 10, 10, 0.78);
-  --theme-scrim-2: rgba(10, 10, 10, 0.62);
+  --theme-scrim-1: rgba(10, 10, 10, 0.45);
+  --theme-scrim-2: rgba(10, 10, 10, 0.32);
   --theme-scrim-side: rgba(10, 10, 10, 0.80);
   --theme-veil: rgba(20, 19, 17, 0.76);
   --theme-glow: 0 0 6px rgba(252, 238, 10, 0.36), 0 0 2px rgba(0, 240, 255, 0.28);
@@ -141,9 +141,17 @@
 .rg-p-button[data-variant="primary"] {
   border-color: var(--theme-accent-ink);
   box-shadow: var(--theme-glow);
-  font-weight: var(--fw-strong);
-  font-family: var(--font-mono);
-  letter-spacing: 0.06em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* Dark appearance: neon-yellow text on a dark surface instead of dark text on
+   saturated yellow — avoids glare and keeps small CJK button labels crisp. */
+:root[data-theme="dark"] .rg-p-button[data-variant="primary"] {
+  background-color: var(--surface-1);
+  color: var(--accent);
+  border-color: var(--accent);
+  font-family: inherit;
 }
 
 .rg-p-icon-button {
