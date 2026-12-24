@@ -41,8 +41,8 @@
 
 | 安装方式 | 壁纸替换路径 |
 |---|---|
-| 常规安装（Windows） | `%APPDATA%\reims-go\location.json` 中 `data_root` 指向的目录 → `plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.7-fix\assets\wallpaper.jpg`（若未设置 `location.json`，默认 `D:\Data\reims-go\plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.7-fix\assets\wallpaper.jpg`） |
-| 常规安装（macOS / Linux） | `~/reims-go-data/plugins/pkgs/instantr1chard.theme.cyberpunk/0.0.7-fix/assets/wallpaper.jpg` |
+| 常规安装（Windows） | `%APPDATA%\reims-go\location.json` 中 `data_root` 指向的目录 → `plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.8\assets\wallpaper.jpg`（若未设置 `location.json`，默认 `D:\Data\reims-go\plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.8\assets\wallpaper.jpg`） |
+| 常规安装（macOS / Linux） | `~/reims-go-data/plugins/pkgs/instantr1chard.theme.cyberpunk/0.0.8/assets/wallpaper.jpg` |
 | 开发链接（`reims-go plugin link <主题目录>`） | `<主题目录>/assets/wallpaper.jpg` |
 
 - 界面中已导入自定义壁纸时优先显示用户所选；点击「恢复占位图」后显示包内 `wallpaper.jpg`。
