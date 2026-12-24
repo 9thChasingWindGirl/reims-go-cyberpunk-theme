@@ -1,6 +1,6 @@
 # 赛博朋克主题 · Reims-Go 第三方主题
 
-基于 `designSystem/CyberPunk`（CyberPunk 2077 / 夜之城霓虹视觉规范）构建的 Reims-Go **L1 声明式主题插件**。在「插件 → 主题扩展」中启用，支持**明 / 暗外观**与三套强调色方案。
+基于 `designSystem/CyberPunk`（CyberPunk 2077 / 夜之城霓虹视觉规范）构建的 Reims-Go **L4 主题插件**（L4「插件设置」文件选择面板 + 受限 `ui:script` 壁纸渲染）。在「插件 → 主题扩展」中启用，支持**明 / 暗外观**与三套强调色方案。
 
 ## 安装
 
@@ -9,21 +9,44 @@
    ```bash
    reims-go plugin install reims-go-cyberpunk-theme.zip
    ```
+   首次启用需确认 `ui:script`（受限主题沙盒，仅操作主题 DOM 与本机 IndexedDB，不联网）与 `fs:pick`（仅用于打开系统文件选择器读取所选图片）两项权限。
 3. 在「插件 → 主题扩展」下拉选择「赛博朋克 · 夜之城」，可进一步选择强调色方案（警戒黄 / 终端青 / 霓虹绯）与系统明暗外观。
 
-## 自定义背景壁纸
+## 权限说明
 
-主题**不内置任何壁纸图片**，只附带一张文字占位图 `assets/wallpaper.jpg`（由清单 `background` 注入，明暗通用，仅用于提醒替换路径）。把你自己喜欢的图片（游戏/剧集截图、原创图等）覆盖到下面路径并**重启 Reims-Go** 即可生效：
+启用前会显示「能力与权限说明」，本插件声明的两项权限均为必需，且无法进一步收窄：
+
+| 权限 | 级别 | 用途 | 边界 |
+|---|---|---|---|
+| `ui:script` | high | 运行 `wallpaper.js`，把用户所选图片渲染到主窗口的 `layer.background` 背景层，并接收「插件设置」面板的消息 | 仅操作主题背景层与本机 IndexedDB，不联网、不调用 Wails 后端、无常驻后台任务；启用界面会给出 `wallpaper.js` 的 SHA-256 供核对 |
+| `fs:pick` | medium | 供「插件设置」面板调用宿主 `file.pick` / `file.read`，弹出系统文件选择器并读取用户明确选中的图片 | 只读不写，仅限用户手动选择的单个图片文件（≤ 8MB） |
+
+界面中的「该插件会持久化运行后台代码」「该插件会读写文件」是宿主按 `ui:script` / `fs:pick` 自动生成的通用风险文案，并非本插件存在后台常驻进程或写文件行为。
+
+## 更换背景壁纸（插件设置）
+
+主题**不内置任何壁纸图片**，只附带一张文字占位图 `assets/wallpaper.jpg`（提示替换路径）。启用主题后：
+
+1. 在「插件」页找到「赛博朋克主题」，点击右侧 **`···` →「插件设置」**，打开「背景壁纸」设置面板；
+   - 若当前未启用本主题，面板会提示「当前未启用赛博朋克主题」并提供 **「前往主题扩展」** 按钮，切换到「赛博朋克 · 夜之城」后即可继续配置；
+2. 点击 **「▸ 选择自定义壁纸」**，通过宿主 `file.pick` 弹出系统文件选择器，选取 JPG / PNG / WebP / GIF（≤ 8MB）；
+3. 图片即时生效，**仅保存在当前窗口的 IndexedDB，不会上传**，默认居中显示并随主程序窗口尺寸拉伸（无需手动调整位置）；
+4. 点击 **「恢复占位图」** 清除自定义壁纸并恢复初始提示。
+
+壁纸只作氛围底纹：侧栏、标题栏保持半透明遮罩，卡片保持实底，正文与控件可读性不受影响。
+
+### 高级：手动替换包内壁纸（可选）
+
+如需给所有用户预设一张默认壁纸，可把图片命名为 `wallpaper.jpg` 覆盖到插件目录后重启 Reims-Go：
 
 | 安装方式 | 壁纸替换路径 |
 |---|---|
-| 常规安装（Windows） | `%APPDATA%\reims-go\location.json` 中 `data_root` 指向的目录 → `plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.8\assets\wallpaper.jpg`（若未设置 `location.json`，默认 `D:\Data\reims-go\plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.8\assets\wallpaper.jpg`） |
-| 常规安装（macOS / Linux） | `~/reims-go-data/plugins/pkgs/instantr1chard.theme.cyberpunk/0.0.8/assets/wallpaper.jpg` |
+| 常规安装（Windows） | `%APPDATA%\reims-go\location.json` 中 `data_root` 指向的目录 → `plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.7-fix\assets\wallpaper.jpg`（若未设置 `location.json`，默认 `D:\Data\reims-go\plugins\pkgs\instantr1chard.theme.cyberpunk\0.0.7-fix\assets\wallpaper.jpg`） |
+| 常规安装（macOS / Linux） | `~/reims-go-data/plugins/pkgs/instantr1chard.theme.cyberpunk/0.0.7-fix/assets/wallpaper.jpg` |
 | 开发链接（`reims-go plugin link <主题目录>`） | `<主题目录>/assets/wallpaper.jpg` |
 
-- 文件名保持 `wallpaper.jpg`；支持 JPG / PNG / WebP 内容，建议 16:9 或 21:9、≤ 16MB。
-- 主题自带多层明暗渐变蒙版与半透明侧栏/标题栏，卡片保持实底，因此自定义壁纸不会破坏文字可读性；若壁纸偏亮，可在明暗外观间切换或自行调整图片亮度。
-- 升级主题版本后需按新版本号目录重新覆盖一次；重启 Reims-Go 是为了让插件资产服务刷新随机令牌与缓存。
+- 界面中已导入自定义壁纸时优先显示用户所选；点击「恢复占位图」后显示包内 `wallpaper.jpg`。
+- 升级主题版本后需按新版本号目录重新覆盖一次；重启 Reims-Go 让插件资产服务刷新令牌与缓存。
 
 ## 兼容性
 
@@ -32,7 +55,8 @@
 | Reims-Go | `>= 0.3.1-alpha.0`（兼容 v0.3.1-alpha.5 与 0.3.1 正式版） |
 | pluginApi | `>= 1.3.0` |
 | uiApi | `>= 2.2.0` |
-| 执行层级 | L1（纯声明式 token + CSS，无脚本、无权限请求） |
+| bridgeApi | `>= 1.0.0` |
+| 执行层级 | L4（`settings.plugin` 文件选择面板 + 受限 `ui:script` 背景渲染，不联网、无文件写权限） |
 
 ## 赛博朋克视觉元素
 
@@ -50,11 +74,10 @@
 | **`// ` 终端分组前缀 + `▸` 选中指示** | 侧栏分组与选中导航项 | 命令行 / 数据流标记 |
 | **黄 + 青双色霓虹微光** | 主按钮、对话框、提示条（暗色 6px 内小范围静态光晕） | 霓虹灯光层叠 |
 | **蓝图细网格 + 2px 强调轨** | 整机壳层与选中导航项左侧 | 网格化城市map / 轨道标线 |
-
-| **自定义壁纸与渐变蒙版** | 包内仅附带一张**文字占位图**（提示替换路径），不含任何真实壁纸；支持用户自行放置 `assets/wallpaper.jpg`（`background-size: cover`），内置多层明暗渐变蒙版、侧栏遮罩与半透明表面，保证正文与控件可读 | 用户自选主视觉 |
+| **壁纸与渐变蒙版** | 包内仅附带一张文字占位图；用户通过「插件设置」自选壁纸，内置多层明暗渐变蒙版、侧栏遮罩与半透明表面 | 用户自选主视觉 |
 
 - 圆角统一收窄为 `0–2px`，徽章/分组/品牌字使用等宽大写与加宽字距；中文正文沿用宿主系统字体栈，不引入外部 WebFont。
-- 明暗 token 分别置于 `tokens`（亮色「工业蓝图」）与 `darkTokens`（暗色「夜之城」）；亮色通过 `deriveRules` 将强调色压暗 26%（警戒黄由 `#FCEE0A` 降为 `hsl(57 98% 25%)` 军规橄榄金，配白字 8.1:1；软底为低饱和浅橄榄配深字），开关、选中导航、更新胶囊、徽章与提示点均不再刺眼，暗色保持霓虹原色。强调色由宿主的 `deriveTokensFromSeeds` 动态派生，明暗下均自动保持对比度。
+- 明暗 token 分别置于 `tokens`（亮色「工业蓝图」）与 `darkTokens`（暗色「夜之城」）；亮色通过 `deriveRules` 将强调色压暗 26%（警戒黄由 `#FCEE0A` 降为 `hsl(57 98% 25%)` 军规橄榄金，配白字 8.1:1；软底为低饱和浅橄榄配深字），开关、选中导航、更新胶囊、徽章与提示点均不再刺眼，暗色保持霓虹原色。
 - 所有效果为**静态一次性绘制**：零动画 / `@keyframes` / `backdrop-filter` / 大半径模糊 / 外链资源；不改布局尺寸与命中区域，零 `!important`。
 
 ## 配色与可读性
@@ -63,14 +86,14 @@
 |---|---|---|
 | 画布 / 侧栏 / 卡片 | `#0A0A0A` / `#141311` / `#1F1E1B` | `#FAF9F6` / `#EFEDE6` / `#FFFFFF` |
 | 主文字 / 次级 / 弱 | `#F5F4F0` / `#C9C5BA` / `#9A958A` | `#141311` / `#3A3833` / `#5F5B53` |
-| 强调色 | `#FCEE0A` 警戒黄（另可选青 / 绯） | 同左，按钮文字自动取高对比深色 |
+| 强调色 | `#FCEE0A` 警戒黄（另可选青 / 绯） | 同左，亮色派生为军规橄榄金 |
 | 状态色 | 青绿 `#00E020` / 琥珀 `#E8A000` / 绯红 `#FF003C` | 深绿 `#007A16` / 深琥珀 `#8A5A00` / 深红 `#C8002E` |
 
 WCAG 对比度（明暗 × 3 套强调色）：正文/画布 亮 17.6:1、暗 18.0:1（AAA）；按钮文字 4.72–13.92:1；软底强调文字 4.57–17.30:1；状态色 ≥ 3:1；焦点环保留。
 
 ## 校验结果
 
-- **校验结果**：Reims-Go 官方静态安全门（`host=v0.3.1-alpha.5`）：`tier=L1 passed=true hard_blocked=false needs_approval=false`，仅社区包未签名提示（预期）。
+- Reims-Go 官方静态安全门（`host=v0.3.1-alpha.5`）：`tier=L4 passed=true hard_blocked=false`，`capabilities: ui:script (high)、fs:pick (medium)`，仅社区包未签名提示（预期）。
 - UI Contract 2.2.0：tokens/darkTokens 100% 在 87 个契约 token 白名单内；CSS 覆盖 34/34 个稳定 `rg-p-*` 部件；零动画、零模糊、零外链。
 - 弹窗兼容性：不对 `.rg-p-dialog` 覆写 `position` 或 `clip-path`（宿主的对话框与浮层为 `position: fixed`），卡片与菜单同样不裁切，避免弹窗空白或嵌套控件被隐藏。
 - zip 内含一致的 `SHA256SUMS`。
@@ -79,10 +102,12 @@ WCAG 对比度（明暗 × 3 套强调色）：正文/画布 亮 17.6:1、暗 18
 
 | 文件 | 作用 |
 |---|---|
-| `plugin.json` | L1 主题插件清单：明暗 token、3 套强调色 scheme、样式表入口 |
+| `plugin.json` | L4 主题插件清单：明暗 token、3 套强调色 scheme、`settings.plugin` 面板、权限声明 |
 | `theme.css` | UI 契约合规样式（`@layer theme` 内注入） |
+| `panel/index.html` | 「插件设置 → 背景壁纸」L4 面板：宿主 `file.pick` 原生文件选择器、恢复占位图、主题切换引导 |
+| `wallpaper.js` | 受限 UI 脚本：自定义壁纸居中拉伸渲染与本地存储（`ui:script`） |
 | `icon.svg` | 单色几何 HUD 图标 |
-| `assets/wallpaper.jpg` | 明暗通用文字占位图（提示替换路径），见下方「自定义背景壁纸」 |
+| `assets/wallpaper.jpg` | 明暗通用文字占位图（提示替换路径），见「更换背景壁纸」 |
 | `SHA256SUMS` | 分发包校验和 |
 
 ## 许可

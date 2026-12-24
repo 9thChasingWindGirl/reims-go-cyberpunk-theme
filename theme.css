@@ -48,6 +48,16 @@
    the host's .rg-p-shell background-image. */
 .rg-p-shell {
   color: var(--text);
+  /* Center and stretch with the resizable host window (no manual positioning). */
+  background-size: 100% 100%;
+  background-position: center;
+}
+
+/* When a custom wallpaper is active, hide the manifest placeholder image so
+   layer.background (z-index:-1) shows through the transparent canvas. */
+[data-cp-custom-bg="1"] .rg-p-shell {
+  background-image: none;
+  background-color: transparent;
 }
 
 .rg-p-workspace {
